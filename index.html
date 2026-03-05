@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Documentation Portal | T1 OptiDock</title>
+    <!-- Tailwind CSS for modern layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Mermaid.js for Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --brand-primary: #00f2ff;
+            --brand-accent: #9d00ff;
+            --bg-dark: #0a0b1e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f1f5f9;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-brand {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0b1e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-primary);
+        }
+
+        /* Glassmorphism sidebar */
+        .glass-sidebar {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Mermaid color fixes */
+        .mermaid svg {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        /* Markdown styling inside content */
+        .prose h1 {
+            color: #fff;
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .prose h2 {
+            color: var(--brand-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .prose h3 {
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+        }
+
+        .prose p {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .prose strong {
+            color: #fff;
+        }
+
+        .prose ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #94a3b8;
+        }
+
+        .prose pre {
+            background: #1e293b;
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .prose code {
+            color: var(--brand-primary);
+            background: rgba(0, 242, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen">
+
+    <div id="loader" class="loading-screen">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-4">
+            </div>
+            <p class="font-brand tracking-widest uppercase text-cyan-400">Loading Enterprise Vault...</p>
+        </div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <aside class="w-80 glass-sidebar hidden md:flex flex-col h-screen sticky top-0 text-left">
+        <div class="p-8 border-b border-white/5 text-center">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">T1
+                OptiDock</h1>
+            <p
+                class="text-xs text-slate-500 uppercase tracking-widest mt-2 underline decoration-cyan-500/50 decoration-2 underline-offset-4">
+                SaaS Portal V5.0</p>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2 mt-4">
+            <button onclick="loadContent('ARCHITECTURE_DOSSIER.md')"
+                class="nav-btn w-full flex items-center p-3 rounded-xl hover:bg-white/5 text-slate-400 hover:text-cyan-400 transition-all group active text-left">
+                <i data-lucide="layout" class="mr-3 w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                <span class="font-medium text-xs">Arquitectura Enterprise</span>
+            </button>
+            <button onclick="loadContent('metodologia_human_ia.md')"
+                class="nav-btn w-full flex items-center p-3 rounded-xl hover:bg-white/5 text-slate-400 hover:text-cyan-400 transition-all group text-left">
+                <i data-lucide="zap" class="mr-3 w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                <span class="font-medium text-xs">Metodología V4.0</span>
+            </button>
+
+            <div class="pt-8 px-4 text-left">
+                <span class="text-[0.6rem] uppercase tracking-widest text-slate-600 block mb-4">Governance &
+                    Audit</span>
+                <div class="p-4 bg-cyan-500/5 border border-cyan-500/10 rounded-2xl">
+                    <div class="flex items-center text-cyan-400 text-xs font-bold mb-2">
+                        <i data-lucide="shield-check" class="w-3 h-3 mr-2"></i> CERTIFIED V5.0
+                    </div>
+                    <p class="text-[0.7rem] text-slate-400 leading-relaxed">System compliant with ISO/IEC 25010 and SOC2
+                        Type II standards.</p>
+                </div>
+            </div>
+        </nav>
+
+        <div class="p-6 border-t border-white/5 text-left">
+            <div class="flex items-center text-[0.65rem] text-slate-600 font-brand">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 mr-2 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+                LIVE DEPLOYMENT SYNCED
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6 md:p-12 overflow-y-auto">
+        <div id="content" class="prose max-w-4xl mx-auto opacity-0 transition-opacity duration-1000">
+        </div>
+    </main>
+
+    <script>
+        mermaid.initialize({ startOnLoad: false, theme: 'default' });
+        lucide.createIcons();
+        async function loadContent(file) {
+            const contentDiv = document.getElementById('content');
+            contentDiv.classList.add('opacity-0');
+            try {
+                const response = await fetch(file);
+                const markdown = await response.text();
+                contentDiv.innerHTML = marked.parse(markdown);
+                contentDiv.querySelectorAll('code.language-mermaid').forEach(node => {
+                    const container = document.createElement('div');
+                    container.className = 'mermaid my-8 shadow-2xl';
+                    container.innerHTML = node.innerText;
+                    node.parentNode.replaceWith(container);
+                });
+                lucide.createIcons();
+                setTimeout(() => {
+                    mermaid.run();
+                    contentDiv.classList.remove('opacity-0');
+                    contentDiv.classList.add('opacity-100');
+                    document.getElementById('loader').style.display = 'none';
+                }, 300);
+            } catch (err) { }
+        }
+        window.onload = () => loadContent('ARCHITECTURE_DOSSIER.md');
+    </script>
+</body>
+
+</html>
